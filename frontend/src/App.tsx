@@ -546,7 +546,48 @@ function Landing({ onLogin, onRegister }: { onLogin: (role: Role) => void; onReg
       <div className="cl-about"><EngineerProfile photo={engineerPhoto} /></div>
       <section className="cl-closing"><div><h2>Start your rental record</h2><p>Create a tenant or landlord account.</p></div><Button className="primary" onClick={onRegister}>Create account</Button></section>
     </main>
-    <footer className="cl-footer"><span>© {new Date().getFullYear()} CTRx. All rights reserved.</span><div className="cl-footer-actions"><details className="cl-staff-access"><summary><Icon name="key" /> Staff portal</summary><div><button type="button" onClick={() => onLogin('government')}>Government official</button><button type="button" onClick={() => onLogin('admin')}>Administrator</button></div></details></div></footer>
+    <footer className="cl-footer">
+      <div className="cl-footer-inner">
+        <div className="cl-footer-brand">
+          <span className="cl-footer-logo-mark">CTRx</span>
+          <p className="cl-footer-tagline">Central Tenancy Records</p>
+          <p className="cl-footer-desc">A secure, government-backed platform for verified tenant identity, rental records, and certificate issuance in Bangladesh.</p>
+        </div>
+        <nav className="cl-footer-col" aria-label="Tenants">
+          <h4>Tenants</h4>
+          <button type="button" onClick={onRegister}>Create account</button>
+          <button type="button" onClick={() => onLogin('tenant')}>Sign in</button>
+          <a href="#ric">Rental Identity Certificate</a>
+          <a href="#features">Platform features</a>
+        </nav>
+        <nav className="cl-footer-col" aria-label="Landlords">
+          <h4>Landlords</h4>
+          <button type="button" onClick={onRegister}>Register as landlord</button>
+          <a href="#features">Manage listings</a>
+          <a href="#features">Tenancy records</a>
+          <a href="#features">Payment history</a>
+        </nav>
+        <nav className="cl-footer-col" aria-label="Resources">
+          <h4>System access</h4>
+          <details className="cl-staff-access">
+            <summary><Icon name="key" /> Staff portal</summary>
+            <div>
+              <button type="button" onClick={() => onLogin('government')}>Government official</button>
+              <button type="button" onClick={() => onLogin('admin')}>Administrator</button>
+            </div>
+          </details>
+          <a href="#engineer">About the engineer</a>
+        </nav>
+      </div>
+      <div className="cl-footer-bottom">
+        <span>© {new Date().getFullYear()} CTRx — Central Tenancy Records. All rights reserved.</span>
+        <span className="cl-footer-badges">
+          <span className="cl-badge">Audit-ready</span>
+          <span className="cl-badge">Role-based access</span>
+          <span className="cl-badge">Govt. approved workflow</span>
+        </span>
+      </div>
+    </footer>
     <a className={`cl-back-top${showBackToTop ? ' is-visible' : ''}`} href="#top"><span aria-hidden="true">↑</span> Back to top</a>
   </div>;
 }
@@ -816,7 +857,13 @@ function Workspace(props: {
       {workspace === 'rent' && user.role === 'landlord' && <LandlordRentPanel rows={props.landlordRent} busy={props.busy} onGenerate={props.onGenerateRent} onConfirm={props.onConfirmRentPayment} onMissed={props.onRecordMissedRent} onRefresh={props.onRefreshRent} />}
       {workspace === 'official' && <OfficialForm areas={props.areas} busy={props.busy} onSubmit={props.onCreateOfficial} />}
       {workspace === 'admins' && <AdminForm busy={props.busy} onSubmit={props.onCreateAdmin} />}
-      <footer>CTRx · CENTRAL TENANCY RECORDS <span>Audit-ready · Role-based access</span></footer></main></div>;
+      <footer className="ws-footer">
+        <span className="ws-footer-brand">CTRx <strong>·</strong> Central Tenancy Records</span>
+        <span className="ws-footer-pills">
+          <span>Audit-ready</span>
+          <span>Role-based access</span>
+        </span>
+      </footer></main></div>;
 }
 
 function CurrentHome({ overview, onManage, onReport, onReview }: { overview: RentOverview; onManage: () => void; onReport: () => void; onReview: () => void }) {
