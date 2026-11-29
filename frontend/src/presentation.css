@@ -789,3 +789,17 @@ button { user-select: none; caret-color: transparent; }
 }
 :root[data-appearance="dark"][data-theme] .app-shell .content li[data-state="done"] .progress-marker { color: #fff; }
 :root[data-appearance="dark"][data-theme] .app-shell .content li[data-state="current"] .progress-marker { color: var(--teal-700); }
+
+:root[data-appearance="dark"] .app-shell .ws-footer {
+  background: var(--surface);
+  border-color: var(--presentation-border);
+  color: var(--workspace-copy);
+}
+:root[data-appearance="dark"] .app-shell .ws-footer-brand {
+  color: var(--workspace-title);
+}
+:root[data-appearance="dark"] .app-shell .ws-footer-pills span {
+  background: var(--surface-muted);
+  border-color: var(--presentation-border);
+  color: var(--workspace-copy);
+}

@@ -1343,41 +1343,42 @@ label textarea, .field-group textarea { min-height: 96px; resize: vertical; font
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 48px;
-  padding: 18px 24px;
-  border-top: 1px solid var(--ink-200);
-  border-radius: 0 0 12px 12px;
-  font-size: 0.78rem;
-  color: var(--ink-400);
+  padding: 16px 22px;
+  border: 1px solid var(--ink-200);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  font-size: 0.81rem;
+  color: var(--ink-700, #334155);
 }
 
 .ws-footer-brand {
   font-weight: 600;
   letter-spacing: .01em;
-  color: var(--ink-600, #374151);
+  color: var(--ink-900, #0f172a);
 }
 
 .ws-footer-brand strong {
-  color: var(--teal-500, #2ea37e);
+  color: var(--teal-600, #0d9488);
   font-weight: 800;
 }
 
 .ws-footer-pills {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .ws-footer-pills span {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 4px 11px;
   border: 1px solid var(--ink-200);
   border-radius: 999px;
-  font-size: .71rem;
+  font-size: .73rem;
   font-weight: 600;
-  letter-spacing: .04em;
-  color: var(--ink-400);
-  background: var(--surface, #f8fafc);
+  letter-spacing: .03em;
+  color: var(--ink-700, #334155);
+  background: var(--surface-muted, #f8fafc);
 }
 
 @media (max-width: 600px) {
