@@ -486,8 +486,12 @@ function App() {
 
 function Landing({ onLogin, onRegister }: { onLogin: (role: Role) => void; onRegister: () => void }) {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
-    const update = () => setShowBackToTop(window.scrollY > 650);
+    const update = () => {
+      setShowBackToTop(window.scrollY > 650);
+      setIsScrolled(window.scrollY > 36);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
@@ -507,10 +511,18 @@ function Landing({ onLogin, onRegister }: { onLogin: (role: Role) => void; onReg
   }, []);
   return <div className="ctrx-landing" id="top">
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="cl-header"><Brand /><nav aria-label="Main navigation">{[['#platform-features', 'Platform'], ['#rental-identity', 'Rental identity'], ['#engineer', 'About']].map(([href, label]) => (
+    <header className={`cl-header${isScrolled ? ' is-scrolled' : ''}`}><Brand /><nav aria-label="Main navigation">{[['#platform-features', 'Platform'], ['#rental-identity', 'Rental identity'], ['#engineer', 'About']].map(([href, label]) => (
         <a key={href} href={href} aria-current={activeSection === href ? 'location' : undefined}>{label}</a>
       ))}</nav><div className="cl-actions">
-      <details className="signin-menu"><summary>Sign in</summary><div>{(['tenant', 'landlord'] as Role[]).map(role => <button key={role} onClick={() => onLogin(role)}><Icon name={role === 'tenant' ? 'user' : 'building'} />{formatLabel(role)}</button>)}</div></details>
+      <details className="signin-menu"><summary>Sign in</summary><div>{([
+        ['tenant', 'user', 'Search homes & records'],
+        ['landlord', 'building', 'List properties & rent'],
+      ] as [Role, string, string][]).map(([role, icon, desc]) => (
+        <button key={role} onClick={() => onLogin(role)}>
+          <span className="signin-icon"><Icon name={icon} /></span>
+          <span className="signin-copy"><strong>{formatLabel(role)}</strong><small>{desc}</small></span>
+        </button>
+      ))}</div></details>
       <Button className="primary" onClick={onRegister}>Create account</Button>
 
     </div></header>
